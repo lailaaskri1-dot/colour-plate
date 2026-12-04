@@ -1,0 +1,159 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Professional outfit color preview studio. Change shirt and pant colors with a live side-by-side preview.">
+  <title>Outfit Colour Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css?v=3">
+</head>
+<body>
+  <div class="bg-orb orb-a"></div>
+  <div class="bg-orb orb-b"></div>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="Outfit Colour Studio home">
+        <span class="brand-mark">OC</span>
+        <span class="brand-name">Outfit Colour Studio</span>
+      </a>
+      <p class="tagline">Professional outfit preview, instantly.</p>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="panel controls" aria-label="Color controls">
+      <div class="panel-head">
+        <p class="eyebrow">Customize</p>
+        <h1>Change Your Outfit Colours</h1>
+        <p class="lead">Pick colors for your shirt and pant. Upload your photo or use the model preview.</p>
+      </div>
+
+      <div class="control-card">
+        <div class="control-row">
+          <div>
+            <label class="label" for="photoUpload">Upload Your Photo</label>
+            <p class="hint">JPG, PNG, or WEBP. Stays on your device.</p>
+          </div>
+          <div class="picker-wrap">
+            <label class="btn btn-ghost file-btn" for="photoUpload">Choose Photo</label>
+            <button class="btn btn-ghost" id="removePhotoBtn" type="button" hidden>Remove</button>
+          </div>
+        </div>
+        <input type="file" id="photoUpload" accept="image/*" class="file-input" aria-label="Upload your photo">
+        <p class="file-name" id="fileName">No photo selected</p>
+        <div class="adjust-grid" id="adjustGrid" hidden>
+          <p class="adjust-title">Align shirt/pant areas (uploaded photo)</p>
+          <label class="range-row"><span>Shirt top</span><input type="range" id="shirtTop" min="5" max="60" value="24"></label>
+          <label class="range-row"><span>Shirt height</span><input type="range" id="shirtHeight" min="10" max="45" value="24"></label>
+          <label class="range-row"><span>Pant top</span><input type="range" id="pantTop" min="35" max="80" value="48"></label>
+          <label class="range-row"><span>Pant height</span><input type="range" id="pantHeight" min="15" max="55" value="38"></label>
+          <label class="range-row"><span>Area width</span><input type="range" id="overlayWidth" min="20" max="90" value="52"></label>
+          <label class="range-row"><span>Blend strength</span><input type="range" id="blendStrength" min="20" max="100" value="85"></label>
+        </div>
+      </div>
+
+      <div class="control-card">
+        <div class="control-row">
+          <div>
+            <label class="label" for="shirtColor">Shirt Colour</label>
+            <p class="hint">Choose a color or use a preset</p>
+          </div>
+          <div class="picker-wrap">
+            <input type="color" id="shirtColor" value="#2563eb" aria-label="Shirt color picker">
+            <input type="text" id="shirtHex" class="hex-input" value="#2563EB" maxlength="7" aria-label="Shirt hex color">
+          </div>
+        </div>
+        <div class="swatches" id="shirtSwatches" aria-label="Shirt color presets"></div>
+      </div>
+
+      <div class="control-card">
+        <div class="control-row">
+          <div>
+            <label class="label" for="pantColor">Pant Colour</label>
+            <p class="hint">Choose a color or use a preset</p>
+          </div>
+          <div class="picker-wrap">
+            <input type="color" id="pantColor" value="#1f2937" aria-label="Pant color picker">
+            <input type="text" id="pantHex" class="hex-input" value="#1F2937" maxlength="7" aria-label="Pant hex color">
+          </div>
+        </div>
+        <div class="swatches" id="pantSwatches" aria-label="Pant color presets"></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="suggestBtn" type="button">Suggest Palette</button>
+        <button class="btn btn-ghost" id="resetBtn" type="button">Reset</button>
+        <span class="status" id="status" aria-live="polite"></span>
+      </div>
+
+      <div class="tech-note">
+        <strong>Tech stack:</strong> HTML, CSS, JavaScript, Node.js, Express, Java utility, C++ source.
+      </div>
+    </section>
+
+    <section class="panel preview-panel" aria-label="Outfit preview">
+      <div class="preview-head">
+        <div>
+          <p class="eyebrow">Live Preview</p>
+          <h2>Your Outfit</h2>
+        </div>
+        <div class="legend">
+          <span><i class="dot" id="shirtDot"></i> Shirt <code id="shirtCode">#2563EB</code></span>
+          <span><i class="dot" id="pantDot"></i> Pant <code id="pantCode">#1F2937</code></span>
+        </div>
+      </div>
+
+      <div class="preview-stage" id="previewStage">
+        <canvas id="photoCanvas" class="photo-preview" aria-label="Uploaded outfit preview with recolored outfit" hidden></canvas>
+        <svg id="outfitSvg" viewBox="0 0 420 560" role="img" aria-label="Outfit preview with customizable shirt and pant colors">
+          <defs>
+            <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f8fafc"/>
+              <stop offset="100%" stop-color="#e2e8f0"/>
+            </linearGradient>
+            <filter id="shadow" x="-20%" y="-10%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#0f172a" flood-opacity="0.12"/>
+            </filter>
+          </defs>
+          <rect x="0" y="0" width="420" height="560" fill="url(#bgGrad)" rx="24"/>
+          <g filter="url(#shadow)">
+            <!-- Head -->
+            <circle cx="210" cy="78" r="34" fill="#f1c9a5"/>
+            <path d="M176 70 C176 45, 244 45, 244 70 C244 58, 230 52, 210 52 C190 52, 176 58, 176 70 Z" fill="#334155"/>
+            <!-- Neck -->
+            <rect x="196" y="106" width="28" height="24" rx="8" fill="#eab89a"/>
+            <!-- Shirt -->
+            <g id="shirtGroup">
+              <path id="shirtBody" d="M130 132 L170 122 L196 130 C202 140, 218 140, 224 130 L250 122 L290 132 L320 210 L286 224 L276 190 L276 300 L144 300 L144 190 L134 224 L100 210 Z" fill="#2563eb"/>
+              <path d="M196 130 C202 140, 218 140, 224 130 L210 168 Z" fill="rgba(255,255,255,0.18)"/>
+              <path d="M144 300 L276 300 L276 286 L144 286 Z" fill="rgba(0,0,0,0.06)"/>
+            </g>
+            <!-- Arms/Hands -->
+            <path d="M108 214 C96 230, 94 248, 102 258 C110 250, 116 236, 124 224 Z" fill="#f1c9a5"/>
+            <path d="M312 214 C324 230, 326 248, 318 258 C310 250, 304 236, 296 224 Z" fill="#f1c9a5"/>
+            <!-- Pants -->
+            <g id="pantGroup">
+              <path id="pantBody" d="M148 292 L272 292 L286 500 L236 500 L214 360 L206 360 L184 500 L134 500 Z" fill="#1f2937"/>
+              <path d="M210 292 L210 360" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+              <path d="M148 292 L272 292 L270 314 L150 314 Z" fill="rgba(255,255,255,0.08)"/>
+            </g>
+            <!-- Shoes -->
+            <path d="M124 500 L184 500 L188 520 C170 528, 142 528, 120 520 Z" fill="#0f172a"/>
+            <path d="M236 500 L296 500 L300 520 C282 528, 254 528, 232 520 Z" fill="#0f172a"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <span>Built with HTML, CSS, JavaScript, Node.js, Express, Java, and C++.</span>
+    <span id="apiStatus">API: checking...</span>
+  </footer>
+
+  <script src="./js/app.js?v=3" defer></script>
+</body>
+</html>

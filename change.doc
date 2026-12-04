@@ -1,0 +1,88 @@
+Samajh gaya! Tumhari website ka concept ye hai ke user apni picture upload kare, phir **shirt aur pants ka colour change kare aur real-time preview mein apni edited picture dekhe**, bina original face ya background change kiye.
+
+OpenCode ko ye prompt do. Is mein usko clearly bataya hai ke sirf colour overlay nahi, actual clothing recoloring implement karni hai.
+
+# TASK: Fix and Implement AI-Based Clothes Color Changer
+
+I have an existing website where users can upload their own photo and change the colors of their shirt and pants. The website UI and basic preview functionality already exist, but the actual clothes color-changing feature is not working properly.
+
+I want you to carefully inspect the entire existing project and make this feature work correctly.
+
+## 1. Image Upload
+
+- Allow users to upload their own photos from their device.
+- Display the uploaded image in a large preview area.
+- Maintain the original image quality and aspect ratio.
+- Support JPG, JPEG, PNG, and WEBP formats.
+
+## 2. Shirt Color Changing
+
+- Automatically detect and identify the shirt in the uploaded photo.
+- Allow users to select any color using color presets or a custom color picker.
+- Apply the selected color ONLY to the shirt.
+- Preserve the original shirt's fabric texture, folds, shadows, highlights, and natural lighting.
+
+## 3. Pants Color Changing
+
+- Automatically detect and identify pants/trousers.
+- Allow users to select any color independently.
+- Apply the selected color ONLY to the pants.
+- Preserve the original fabric texture, folds, shadows, and lighting.
+
+## 4. Live Preview
+
+- Show the edited image in the preview area.
+- Whenever the user changes a color, update the preview.
+- Shirt and pants colors must work independently.
+- Provide Reset Original and Download Image buttons.
+
+## 5. IMPORTANT: AI-Based Clothing Segmentation
+
+This is the most important part.
+
+Do NOT simply place a transparent color layer over the image or change the color of random pixels.
+
+Implement proper AI-based clothing segmentation or semantic masking.
+
+The system must:
+
+- Detect the exact shirt region.
+- Detect the exact pants region.
+- Create separate masks for both clothing items.
+- Apply color changes only inside the relevant masks.
+- Keep the face, hair, hands, skin, shoes, and background completely untouched.
+- Handle different poses, backgrounds, lighting conditions, and clothing styles.
+
+Use a suitable pretrained segmentation model or an AI image-processing API if necessary.
+
+## 6. Technical Requirements
+
+- First inspect my existing codebase and understand its architecture.
+- Reuse my existing UI and components wherever possible.
+- Do not unnecessarily redesign or remove existing features.
+- Implement actual working functionality, not just a visual demonstration.
+- Handle image processing efficiently.
+- Add proper loading indicators and error handling.
+- Make everything responsive for mobile and desktop.
+
+## 7. Testing
+
+Test the feature using multiple sample images:
+
+- A person wearing a shirt and trousers.
+- Different shirt and pants colors.
+- Different poses and backgrounds.
+- Make sure changing the shirt color does not affect the pants.
+- Make sure changing the pants color does not affect the shirt.
+
+## FINAL INSTRUCTION
+
+Do not just explain how to implement this feature. Actually implement it in my existing project.
+
+If the current technology stack cannot perform accurate clothing segmentation, choose and integrate an appropriate solution instead of creating a fake color-changing effect.
+
+Before finishing, test the complete upload → detect clothes → select colors → preview → download workflow and fix any errors.
+
+**Meri important advice:** OpenCode ko ye bhi samjhana zaroori hai ke normal CSS se ye feature nahi banega. Iske liye AI-based image segmentation chahiye.
+
+Agar tum mujhe apni website ka **GitHub link ya technology stack (HTML/CSS/JS, React etc.)** de do, toh main prompt ko aur technically precise bana sakta hoon, taake OpenCode sahi implementation kare.

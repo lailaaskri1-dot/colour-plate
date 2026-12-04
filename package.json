@@ -1,0 +1,17 @@
+﻿{
+  "name": "colour-changing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Professional outfit color preview website",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "build:cpp": "echo \"C++ build skipped (g++ not detected). Source: tools/cpp/palette.cpp\"",
+    "build:java": "javac -d tools/java tools/java/ColorUtil.java",
+    "tools:java": "java -cp tools/java ColorUtil #112233"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
